@@ -1,9 +1,15 @@
 import React, { useRef, useState } from "react";
 import Header from "./Header";
 import { checkValidateData } from "../utils/validate";
+import { auth } from "../utils/firebase";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const email = useRef(null);
   const password = useRef(null);
@@ -13,12 +19,46 @@ const Login = () => {
   };
 
   const handleButtonClick = () => {
-    //validate form and submit data to backend
-    // const message=checkValidateData(email.current.value, password.current.value)
-    // console.log(message)
-    console.log(email.current.value)
-    console.log(password.current.value)
-    
+    const message = checkValidateData(
+      email.current.value,
+      password.current.value,
+    );
+    setErrorMessage(message);
+
+    if (message) return;
+    //Sign In SignUp logic
+    if (!isSignInForm) {
+      createUserWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value,
+      )
+        .then((userCredential) => {
+          // Signed up
+          const user = userCredential.user;
+          console.log(user);
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setErrorMessage(errorCode + ": " + errorMessage);
+        });
+    } else {
+      //Sign In Logic
+      signInWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value,
+      ).then((userCredential) => {
+        const user = userCredential.user;
+        console.log(user);
+      }).catch((error)=>{
+        const errorCode=error.code;
+        const errorMessage=error.message;
+        setErrorMessage(errorCode + ": " + errorMessage);
+      })
+      //
+    }
   };
   return (
     <div>
@@ -57,6 +97,7 @@ const Login = () => {
           placeholder="Password"
           className="p-4 my-4 w-full bg-gray-700"
         />
+        <p className="text-red-500 font-bold">{errorMessage}</p>
         <button
           className="p-4 my-6 bg-red-700 w-full rounded-lg "
           onClick={handleButtonClick}
