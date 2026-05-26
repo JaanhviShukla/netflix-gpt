@@ -8,4 +8,8 @@ export const API_OPTIONS = {
     accept: 'application/json',
     Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxODM3NzBmMThhNDZlNmMyNWExNzE0Nzc0ZTcwNDU4ZCIsIm5iZiI6MTc3OTUzNzM5OS45NDQsInN1YiI6IjZhMTE5NWY3MTlkYWRkMWJjNWI1YTVhMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.5zxa_aK7fi1DsTo4BxMCkyx750qz03t8B9L1VMHfetY'
   }
+
+  
+
 };
+export const IMG_CDN_URL ="https://image.tmdb.org/t/p/w500/";
