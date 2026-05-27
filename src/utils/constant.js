@@ -13,3 +13,7 @@ export const API_OPTIONS = {
 
 };
 export const IMG_CDN_URL ="https://image.tmdb.org/t/p/w500";
+
+export const BG_URL ="https://assets.nflxext.com/ffe/siteui/vlv3/8cc08720-ac1c-4364-bcbd-9495bf0308cd/web/IN-en-20260323-TRIFECTA-perspective_0b8c8e4e-71ee-48bd-8e16-da74f083a838_medium.jpg"
+
+export const SUPPORTED_LANGUAGES = [{identifier:"en", name:"English"}, {identifier:"hindi", name:"Hindi"}, {identifier:"french", name:"French"}, {identifier:"spanish", name:"Spanish"}, {identifier:"urdu", name:"Urdu"}, {identifier:"korean", name:"Korean"}, {identifier:"bhojpuri", name:"Bhojpuri"}, {identifier:"german", name:"German"}, {identifier:"chinese", name:"Chinese"}];
